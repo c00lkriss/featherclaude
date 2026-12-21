@@ -1,0 +1,279 @@
+/* Coolkriss links page: the page behind the calendar QR code (/links). */
+
+.ck {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  min-height: 100vh;
+  min-height: 100svh;
+  overflow: hidden;
+  isolation: isolate;
+  background-color: var(--c);
+  color: #fff;
+  font-family: "DM Sans", "Inter", sans-serif;
+  transition: background-color 1.8s ease;
+}
+
+/* ---- photos ---- */
+
+.ck-photos {
+  position: absolute;
+  z-index: -1;
+  inset: 0 0 auto;
+  height: calc(100% - 170px);
+  container-type: size;
+  -webkit-mask-image: linear-gradient(
+    #000 48%,
+    rgb(0 0 0 / 0.82) 57%,
+    rgb(0 0 0 / 0.42) 70%,
+    rgb(0 0 0 / 0.12) 80%,
+    transparent 88%
+  );
+  mask-image: linear-gradient(
+    #000 48%,
+    rgb(0 0 0 / 0.82) 57%,
+    rgb(0 0 0 / 0.42) 70%,
+    rgb(0 0 0 / 0.12) 80%,
+    transparent 88%
+  );
+}
+
+.ck-slide {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+}
+.ck-slide.is-new {
+  animation: ck-in 1.8s ease both;
+}
+
+/* Each photo is sized to cover the frame, then placed so its bird
+   (--fx, --fy) lands where it can be seen above the buttons. */
+.ck-zoom {
+  --h: calc(max(100cqh, 100cqw / var(--ar)) * var(--z));
+  --w: calc(var(--h) * var(--ar));
+  --x: clamp(100cqw - var(--w), 50cqw - var(--w) * var(--fx), 0px);
+  position: absolute;
+  width: var(--w);
+  height: var(--h);
+  left: var(--x);
+  top: clamp(var(--low, var(--h) * -0.14,), 40cqh - var(--h) * var(--fy), 0px);
+  transform-origin: calc(var(--fx) * 100%) calc(var(--fy) * 100%);
+  animation: ck-zoom 14s linear both;
+}
+.ck-zoom img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  animation: ck-drift 9s cubic-bezier(0.2, 0.65, 0.25, 1) both;
+}
+/* The view glides across the habitat and settles on the bird,
+   never further than the edge of the photo allows. */
+.ck-zoom[data-from="left"] {
+  --d: min(var(--reach), -1 * var(--x));
+}
+.ck-zoom[data-from="right"] {
+  --d: calc(-1 * min(var(--reach), var(--w) + var(--x) - 100cqw));
+}
+
+@keyframes ck-in {
+  from {
+    opacity: 0;
+  }
+}
+@keyframes ck-zoom {
+  to {
+    transform: scale(1.07);
+  }
+}
+@keyframes ck-drift {
+  from {
+    transform: translate3d(var(--d), 0, 0);
+  }
+}
+
+.ck-scrim {
+  position: absolute;
+  z-index: -1;
+  inset: 0 0 auto;
+  height: 130px;
+  background-color: var(--c);
+  opacity: 0.6;
+  transition: background-color 1.8s ease;
+  -webkit-mask-image: linear-gradient(#000, transparent);
+  mask-image: linear-gradient(#000, transparent);
+}
+
+/* ---- top bar ---- */
+
+.ck-next {
+  position: absolute;
+  inset: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+}
+.ck-top {
+  position: absolute;
+  inset: 0 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: calc(14px + env(safe-area-inset-top, 0px)) 10px 0 20px;
+  pointer-events: none;
+}
+.ck-logo {
+  height: 68px;
+  margin: -10px 0 -10px -10px;
+  animation: ck-in 0.6s ease both;
+  width: auto;
+}
+.ck-pause {
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  border: 0;
+  border-radius: 50%;
+  background: none;
+  color: #fff;
+  cursor: pointer;
+  pointer-events: auto;
+}
+
+/* ---- words and links ---- */
+
+.ck-panel {
+  position: relative;
+  padding: 0 20px calc(20px + env(safe-area-inset-bottom, 0px));
+  pointer-events: none;
+}
+.ck-panel a {
+  pointer-events: auto;
+}
+.ck-bird {
+  margin: 0 0 18px;
+  font-size: 15px;
+  line-height: 1.35;
+  animation: ck-in 1.4s 0.5s ease both;
+}
+.ck-bird b {
+  display: block;
+  font-weight: 600;
+}
+.ck h1 {
+  margin: 0 0 14px;
+  font-family: "Bricolage Grotesque", "DM Sans", sans-serif;
+  font-size: clamp(23px, 6.7vw, 30px);
+  font-weight: 700;
+  line-height: 1.12;
+  letter-spacing: -0.02em;
+}
+.ck ul {
+  display: grid;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.ck li a {
+  display: grid;
+  grid-template-columns: 24px 1fr auto;
+  align-items: center;
+  gap: 14px;
+  min-height: 58px;
+  padding: 0 18px;
+  border-radius: 14px;
+  background-color: rgb(255 255 255 / 0.13);
+  color: #fff;
+  text-decoration: none;
+  transition:
+    background-color 0.15s ease,
+    color 0.15s ease,
+    transform 0.15s ease;
+}
+.ck li a:active {
+  background-color: #fff;
+  color: var(--c);
+  transform: scale(0.98);
+}
+.ck li strong {
+  font-family: "Bricolage Grotesque", "DM Sans", sans-serif;
+  font-size: 19px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+.ck li small {
+  font-size: 14px;
+}
+.ck :focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: 2px;
+}
+.ck-next:focus-visible {
+  outline-offset: -6px;
+}
+
+/* Small phones with the browser bars showing */
+@media (max-height: 600px) {
+  .ck-photos {
+    height: calc(100% - 140px);
+  }
+  .ck-bird {
+    margin-bottom: 12px;
+  }
+  .ck h1 {
+    margin-bottom: 10px;
+  }
+  .ck li a {
+    min-height: 52px;
+  }
+  .ck-panel {
+    padding-bottom: calc(14px + env(safe-area-inset-bottom, 0px));
+  }
+}
+
+/* Tablets, computers and phones held sideways */
+@media (min-width: 700px) {
+  .ck-photos {
+    left: 32%;
+    height: 100%;
+    -webkit-mask-image: linear-gradient(to right, transparent, #000 38%);
+    mask-image: linear-gradient(to right, transparent, #000 38%);
+  }
+  .ck-zoom {
+    --low: calc(100cqh - var(--h));
+  }
+  .ck-panel {
+    width: min(420px, 42vw);
+    padding: 0 0 clamp(16px, 7vh, 72px) clamp(20px, 5vw, 72px);
+    box-sizing: content-box;
+  }
+  .ck-top {
+    padding-left: clamp(20px, 5vw, 72px);
+  }
+}
+@media (min-width: 700px) and (max-height: 420px) {
+  .ck-bird {
+    display: none;
+  }
+}
+@media (hover: hover) {
+  .ck li a:hover {
+    background-color: #fff;
+    color: var(--c);
+  }
+}
+
+.ck.is-paused .ck-zoom,
+.ck.is-paused .ck-zoom img {
+  animation-play-state: paused;
+}
+@media (prefers-reduced-motion: reduce) {
+  .ck-zoom,
+  .ck-zoom img {
+    animation: none;
+  }
+}
