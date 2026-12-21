@@ -4,6 +4,7 @@ import {
   Link,
   createRootRouteWithContext,
   useRouter,
+  useRouterState,
   HeadContent,
   Scripts,
 } from "@tanstack/react-router";
@@ -132,6 +133,8 @@ function RootShell({ children }: { children: ReactNode }) {
 
 function RootComponent() {
   const { queryClient } = Route.useRouteContext();
+  // /links is the full-screen page behind the calendar QR code: no site menus.
+  const bare = useRouterState({ select: (s) => s.location.pathname.replace(/\/$/, "") === "/links" });
 
   // Admin subdomain hard-redirect: admin.coolkriss.in/ → /admin
   useEffect(() => {
@@ -141,6 +144,16 @@ function RootComponent() {
       window.location.replace("/admin" + search + hash);
     }
   }, []);
+
+  if (bare) {
+    return (
+      <QueryClientProvider client={queryClient}>
+        <main>
+          <Outlet />
+        </main>
+      </QueryClientProvider>
+    );
+  }
 
   return (
     <QueryClientProvider client={queryClient}>

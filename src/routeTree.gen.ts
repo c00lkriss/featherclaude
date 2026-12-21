@@ -17,6 +17,7 @@ import { Route as AdminRouteImport } from './routes/admin'
 import { Route as AuthRouteImport } from './routes/auth'
 import { Route as BlogRouteImport } from './routes/blog'
 import { Route as GalleryRouteImport } from './routes/gallery'
+import { Route as LinksRouteImport } from './routes/links'
 import { Route as MapRouteImport } from './routes/map'
 import { Route as McpRouteImport } from './routes/mcp'
 import { Route as RobotsDottxtRouteImport } from './routes/robots[.]txt'
@@ -79,6 +80,11 @@ const BlogRoute = BlogRouteImport.update({
 const GalleryRoute = GalleryRouteImport.update({
   id: '/gallery',
   path: '/gallery',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const LinksRoute = LinksRouteImport.update({
+  id: '/links',
+  path: '/links',
   getParentRoute: () => rootRouteImport,
 } as any)
 const MapRoute = MapRouteImport.update({
@@ -220,6 +226,7 @@ export interface FileRoutesByFullPath {
   '/auth': typeof AuthRoute
   '/blog': typeof BlogRouteWithChildren
   '/gallery': typeof GalleryRouteWithChildren
+  '/links': typeof LinksRoute
   '/map': typeof MapRoute
   '/mcp': typeof McpRoute
   '/robots.txt': typeof RobotsDottxtRoute
@@ -251,6 +258,7 @@ export interface FileRoutesByTo {
   '/about-birds': typeof AboutBirdsRoute
   '/admin': typeof AdminRoute
   '/auth': typeof AuthRoute
+  '/links': typeof LinksRoute
   '/map': typeof MapRoute
   '/mcp': typeof McpRoute
   '/robots.txt': typeof RobotsDottxtRoute
@@ -286,6 +294,7 @@ export interface FileRoutesById {
   '/auth': typeof AuthRoute
   '/blog': typeof BlogRouteWithChildren
   '/gallery': typeof GalleryRouteWithChildren
+  '/links': typeof LinksRoute
   '/map': typeof MapRoute
   '/mcp': typeof McpRoute
   '/robots.txt': typeof RobotsDottxtRoute
@@ -321,6 +330,7 @@ export interface FileRouteTypes {
     | '/auth'
     | '/blog'
     | '/gallery'
+    | '/links'
     | '/map'
     | '/mcp'
     | '/robots.txt'
@@ -352,6 +362,7 @@ export interface FileRouteTypes {
     | '/about-birds'
     | '/admin'
     | '/auth'
+    | '/links'
     | '/map'
     | '/mcp'
     | '/robots.txt'
@@ -386,6 +397,7 @@ export interface FileRouteTypes {
     | '/auth'
     | '/blog'
     | '/gallery'
+    | '/links'
     | '/map'
     | '/mcp'
     | '/robots.txt'
@@ -421,6 +433,7 @@ export interface RootRouteChildren {
   AuthRoute: typeof AuthRoute
   BlogRoute: typeof BlogRouteWithChildren
   GalleryRoute: typeof GalleryRouteWithChildren
+  LinksRoute: typeof LinksRoute
   MapRoute: typeof MapRoute
   McpRoute: typeof McpRoute
   RobotsDottxtRoute: typeof RobotsDottxtRoute
@@ -488,6 +501,13 @@ declare module '@tanstack/react-router' {
       path: '/gallery'
       fullPath: '/gallery'
       preLoaderRoute: typeof GalleryRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/links': {
+      id: '/links'
+      path: '/links'
+      fullPath: '/links'
+      preLoaderRoute: typeof LinksRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/map': {
@@ -736,6 +756,7 @@ const rootRouteChildren: RootRouteChildren = {
   AuthRoute: AuthRoute,
   BlogRoute: BlogRouteWithChildren,
   GalleryRoute: GalleryRouteWithChildren,
+  LinksRoute: LinksRoute,
   MapRoute: MapRoute,
   McpRoute: McpRoute,
   RobotsDottxtRoute: RobotsDottxtRoute,

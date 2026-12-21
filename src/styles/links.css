@@ -1,0 +1,185 @@
+/* Coolkriss links page: the page behind the calendar QR code (/links). */
+
+.ck {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  align-items: center;
+  min-height: 100vh;
+  min-height: 100svh;
+  overflow: hidden;
+  isolation: isolate;
+  background-color: #0a0a0a;
+  color: #fff;
+  font-family: "DM Sans", "Inter", sans-serif;
+}
+
+/* ---- moving wall of photos ---- */
+
+.ck-wall {
+  position: absolute;
+  z-index: -2;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  overflow: hidden;
+}
+.wall-row {
+  display: flex;
+  flex: none;
+  gap: 5px;
+  width: max-content;
+  will-change: transform;
+}
+.wall-tile {
+  flex: none;
+  height: 100%;
+  overflow: hidden;
+  background-color: #171717;
+}
+.wall-tile img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  object-fit: cover;
+  opacity: 0;
+  transition: opacity 0.9s ease;
+}
+.wall-tile.is-loaded img {
+  opacity: 1;
+}
+
+/* The photos sink into darkness behind the signature and buttons. */
+.ck::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: auto 0 0;
+  height: 480px;
+  background: linear-gradient(
+    to top,
+    rgb(8 8 8 / 0.7) 0,
+    rgb(8 8 8 / 0.62) 60%,
+    rgb(8 8 8 / 0.5) 76%,
+    rgb(8 8 8 / 0.2) 90%,
+    transparent
+  );
+  pointer-events: none;
+}
+
+/* ---- pause ---- */
+
+.ck-pause {
+  position: absolute;
+  top: calc(10px + env(safe-area-inset-top, 0px));
+  right: 10px;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border: 0;
+  border-radius: 50%;
+  background-color: rgb(8 8 8 / 0.55);
+  color: #fff;
+  cursor: pointer;
+}
+
+/* ---- signature and links ---- */
+
+.ck-panel {
+  position: relative;
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 440px;
+  padding: 0 20px calc(22px + env(safe-area-inset-bottom, 0px));
+}
+.ck-logo {
+  display: block;
+  width: 190px;
+  height: 106px;
+  margin: 0 auto -8px;
+  filter: drop-shadow(0 1px 6px rgb(0 0 0 / 0.55));
+  object-fit: contain;
+}
+.ck ul {
+  display: grid;
+  gap: 9px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.ck li a {
+  display: grid;
+  grid-template-columns: 24px 1fr auto;
+  align-items: center;
+  gap: 14px;
+  min-height: 60px;
+  padding: 0 18px;
+  border-radius: 14px;
+  background-color: rgb(12 12 12 / 0.82);
+  color: #fff;
+  text-decoration: none;
+  transition:
+    background-color 0.15s ease,
+    color 0.15s ease,
+    transform 0.15s ease;
+}
+.ck li svg {
+  color: #dcb95a;
+}
+.ck li a:active {
+  background-color: #dcb95a;
+  color: #0a0a0a;
+  transform: scale(0.98);
+}
+.ck li a:active svg {
+  color: inherit;
+}
+.ck li strong {
+  font-family: "Bricolage Grotesque", "DM Sans", sans-serif;
+  font-size: 19px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+.ck li small {
+  font-size: 14px;
+  color: rgb(255 255 255 / 0.86);
+}
+.ck li a:active small {
+  color: inherit;
+}
+.ck :focus-visible {
+  outline: 2px solid #dcb95a;
+  outline-offset: 2px;
+}
+
+@media (hover: hover) {
+  .ck li a:hover {
+    background-color: #dcb95a;
+    color: #0a0a0a;
+  }
+  .ck li a:hover svg,
+  .ck li a:hover small {
+    color: inherit;
+  }
+}
+
+/* Small phones with the browser bars showing, and phones held sideways */
+@media (max-height: 600px) {
+  .ck::before {
+    height: 385px;
+  }
+  .ck-logo {
+    height: 80px;
+    margin-bottom: 0;
+  }
+  .ck li a {
+    min-height: 52px;
+  }
+  .ck-panel {
+    padding-bottom: calc(14px + env(safe-area-inset-bottom, 0px));
+  }
+}
